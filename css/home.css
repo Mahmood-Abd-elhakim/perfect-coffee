@@ -658,3 +658,29 @@ footer {
 		width: 1320px;
 	}
 }
+
+
+/* Keep navigation readable and clear of section headings. */
+* { scroll-behavior: auto; }
+html {
+  --nav-height: 60px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 12px);
+}
+nav {
+  top: 0;
+  left: 10px;
+  right: 10px;
+  width: auto;
+  height: var(--nav-height);
+  background-color: #1c130d;
+  border-bottom: 1px solid #503727;
+  border-radius: 0 0 5px 5px;
+}
+@media (max-width: 768px) {
+  nav { left: 0; right: 0; }
+  #menu-toggle:checked ~ ul { top: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
